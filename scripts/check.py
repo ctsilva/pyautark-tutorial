@@ -14,20 +14,20 @@ import sys
 import threading
 from pathlib import Path
 
-import autark
+import pyautark
 import nbformat
 from nbclient import NotebookClient
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-STATIC = Path(autark.__file__).parent / "static"
+STATIC = Path(pyautark.__file__).parent / "static"
 OUT = ROOT / ".check"
 
 # Added as the first cell of every notebook: record each spec that a notebook shows as a widget.
 RECORDER = """
 import json, os
-import autark.spec as _s
+import pyautark.spec as _s
 _orig = _s.AutarkSpec.widget
 def _widget(self, *a, **k):
     with open(os.environ["CHECK_SPECS"], "a") as f:

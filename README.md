@@ -18,8 +18,8 @@ with WebGPU.
 
 ## Running it
 
-You need [uv](https://docs.astral.sh/uv/), a sibling checkout of pyautark (`../pyautark`, branch with the UrbanSpec
-builders) and a browser with WebGPU (Chrome or Edge 113+, recent Safari; Firefox Nightly with WebGPU enabled).
+You need [uv](https://docs.astral.sh/uv/) and a browser with WebGPU (Chrome or Edge 113+, recent Safari; Firefox Nightly
+with WebGPU enabled). `uv sync` installs pyautark from PyPI (`pyautark[widget]`, a pre-release until 0.1.0).
 
 ```sh
 uv sync
@@ -28,6 +28,12 @@ uv run jupyter lab
 
 Start Jupyter from this folder: the notebooks load the sample data from `/files/data/...`, which Jupyter serves
 relative to the folder it was started in. No network is needed; the OpenStreetMap examples read a local extract.
+
+To run the notebooks against a local checkout of pyautark instead, install it in place of the PyPI release:
+
+```sh
+uv add --editable ../pyautark/python
+```
 
 After rebuilding pyautark's widget bundle, restart the notebook's kernel (Kernel → Restart) and reload the page: the kernel
 keeps the bundle it loaded, so a running kernel shows the old one.

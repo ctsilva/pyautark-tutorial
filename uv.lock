@@ -1,5 +1,5 @@
 version = 1
-revision = 3
+revision = 5
 requires-python = ">=3.10"
 resolution-markers = [
     "python_full_version >= '3.14' and sys_platform == 'win32'",
@@ -160,31 +160,6 @@ sdist = { url = "https://files.pythonhosted.org/packages/9a/8e/82a0fe20a541c0314
 wheels = [
     { url = "https://files.pythonhosted.org/packages/64/b4/17d4b0b2a2dc85a6df63d1157e028ed19f90d4cd97c36717afef2bc2f395/attrs-26.1.0-py3-none-any.whl", hash = "sha256:c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309", size = 67548, upload-time = "2026-03-19T14:22:23.645Z" },
 ]
-
-[[package]]
-name = "autark"
-version = "0.1.0a0"
-source = { editable = "../pyautark/python" }
-
-[package.optional-dependencies]
-widget = [
-    { name = "anywidget" },
-]
-
-[package.metadata]
-requires-dist = [
-    { name = "anywidget", marker = "extra == 'dev'", specifier = ">=0.9" },
-    { name = "anywidget", marker = "extra == 'widget'", specifier = ">=0.9" },
-    { name = "jsonschema", marker = "extra == 'dev'", specifier = ">=4.0" },
-    { name = "jsonschema", marker = "extra == 'test'", specifier = ">=4.0" },
-    { name = "jsonschema", marker = "extra == 'validation'", specifier = ">=4.0" },
-    { name = "mypy", marker = "extra == 'dev'", specifier = ">=1.8" },
-    { name = "nbclient", marker = "extra == 'dev'", specifier = ">=0.7" },
-    { name = "nbformat", marker = "extra == 'dev'", specifier = ">=5.0" },
-    { name = "pywebview", marker = "extra == 'desktop'", specifier = ">=5.0" },
-    { name = "pywebview", marker = "extra == 'dev'", specifier = ">=5.0" },
-]
-provides-extras = ["validation", "widget", "desktop", "test", "dev"]
 
 [[package]]
 name = "babel"
@@ -2229,16 +2204,30 @@ wheels = [
 ]
 
 [[package]]
+name = "pyautark"
+version = "0.1.0a1"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/6d/09/7d151516cd362c0059cf92becb21b64cb99936de7e2f529ef59dd9442487/pyautark-0.1.0a1.tar.gz", hash = "sha256:8dcb579d2b885f79766b0fed68d23e8667aada6a4c49842f8fcac247e292e570", size = 18259085, upload-time = "2026-11-22T01:29:05.065Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/d6/03/f8cc3dcf1ead84b2fbe640dcaa09fbee7a076eded174b5330bb883833eaa/pyautark-0.1.0a1-py3-none-any.whl", hash = "sha256:d8a438cdf5aa0b48a57a4b299a50e7958badf1307f7ac8a73fdf02b782027b4f", size = 18264790, upload-time = "2026-11-22T01:28:59.406Z" },
+]
+
+[package.optional-dependencies]
+widget = [
+    { name = "anywidget" },
+]
+
+[[package]]
 name = "pyautark-tutorial"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
-    { name = "autark", extra = ["widget"] },
     { name = "ipykernel", version = "7.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "ipykernel", version = "7.4.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "jupyterlab" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "pyautark", extra = ["widget"] },
     { name = "shapely", version = "2.1.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "shapely", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
 ]
@@ -2254,10 +2243,10 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "autark", extras = ["widget"], editable = "../pyautark/python" },
     { name = "ipykernel" },
     { name = "jupyterlab" },
     { name = "pandas" },
+    { name = "pyautark", extras = ["widget"], specifier = ">=0.1.0a1" },
     { name = "shapely" },
 ]
 

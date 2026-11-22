@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Urban data analytics with pyautark: Jupyter notebooks modeled after the Autark tutorial"
 requires-python = ">=3.10"
 dependencies = [
-    "autark[widget]",
+    "pyautark[widget]>=0.1.0a1",
     "jupyterlab",
     "ipykernel",
     "pandas",
@@ -17,5 +17,3 @@ dev = ["nbclient", "nbformat", "playwright", "pillow"]
 [tool.uv]
 package = false
 
-[tool.uv.sources]
-autark = { path = "../pyautark/python", editable = true }
