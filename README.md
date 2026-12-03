@@ -19,7 +19,7 @@ with WebGPU.
 ## Running it
 
 You need [uv](https://docs.astral.sh/uv/) and a browser with WebGPU (Chrome or Edge 113+, recent Safari; Firefox Nightly
-with WebGPU enabled). `uv sync` installs pyautark from PyPI (`pyautark[widget]`, a pre-release until 0.1.0).
+with WebGPU enabled). `uv sync` installs pyautark from PyPI (`pyautark[widget]`).
 
 ```sh
 uv sync

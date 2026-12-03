@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Urban data analytics with pyautark: Jupyter notebooks modeled after the Autark tutorial"
 requires-python = ">=3.10"
 dependencies = [
-    "pyautark[widget]>=0.1.0a1",
+    "pyautark[widget]>=0.1.0",
     "jupyterlab",
     "ipykernel",
     "pandas",
