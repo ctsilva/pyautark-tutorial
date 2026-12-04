@@ -30,9 +30,13 @@ Start Jupyter from this folder: the notebooks load the sample data from `/files/
 relative to the folder it was started in. No network is needed, except for the basemap in notebook 04, whose tiles come
 from the tile provider; the OpenStreetMap examples read a local extract.
 
-Notebook 04's basemap, category colors, hiding and tooltips need pyautark 0.2.0, which runs on autk 5. Until it is on
-PyPI, run the notebooks against a local checkout of pyautark's `feat/0.2.0` branch, with its widget built against
-autk-grammar's `next` branch (see below).
+The notebooks need pyautark 0.2.0 or later, which runs on Autark 5: notebook 04 uses its basemaps, category colors,
+hiding and tooltips.
+
+Known issue in pyautark 0.2.0: a basemap draws only in the first widget shown on a page, and a later one reports that
+"autk-core does not know EPSG:3395". In notebook 04 the basemap is the second widget, so it shows that error. The fix is
+in Autark ([urban-toolkit/autark#158](https://github.com/urban-toolkit/autark/pull/158)) and will reach pyautark in a
+later release.
 
 To run the notebooks against a local checkout of pyautark instead, install it in place of the PyPI release:
 
@@ -40,16 +44,8 @@ To run the notebooks against a local checkout of pyautark instead, install it in
 uv add --editable ../pyautark/python
 ```
 
-Installing pyautark builds its widget with the published autk-grammar. Before 0.2.0 is released, build it again after the
-install, against a built checkout of autk-grammar's `next` branch:
-
-```sh
-cd ../pyautark/autk-runtime
-AUTK_GRAMMAR_NEXT=../../autk-grammar npm run build:next
-```
-
-After rebuilding pyautark's widget bundle, restart the notebook's kernel (Kernel → Restart) and reload the page: the kernel
-keeps the bundle it loaded, so a running kernel shows the old one.
+After rebuilding pyautark's widget bundle (`npm run build` in its `autk-runtime` folder), restart the notebook's kernel
+(Kernel → Restart) and reload the page: the kernel keeps the bundle it loaded, so a running kernel shows the old one.
 
 ## Layout
 

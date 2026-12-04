@@ -2205,11 +2205,11 @@ wheels = [
 
 [[package]]
 name = "pyautark"
-version = "0.1.0"
+version = "0.2.0"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/4a/94/9dea8da261d2275ec7c1d8bfd74bac3a6e69c5be3f40a1244e5cfc808087/pyautark-0.1.0.tar.gz", hash = "sha256:95c98d1866e2b8169d1db19c06e3ec7913ef483cda64ac97d35befd89bfebdf0", size = 18119401, upload-time = "2026-12-03T14:46:54.618Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bc/3e/e02f08f3056b789c0f50bdf2e213e1bfcea18acf84cc2a59346d2cd1573e/pyautark-0.2.0.tar.gz", hash = "sha256:3089b3ddcf1192cdc70a8338141fdbea6edad873b8dd56dcfde815c81057c89d", size = 18245815, upload-time = "2026-12-04T06:37:51.12Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/85/01/454ec6292841b93aaeb8658797c206061cd0459c7991a62ba18e6b41e869/pyautark-0.1.0-py3-none-any.whl", hash = "sha256:7c3de121cd2ce42ab02dadfaf01d7ccffda4a1ded3459a16c7373753c824623b", size = 18269408, upload-time = "2026-12-03T14:46:49.145Z" },
+    { url = "https://files.pythonhosted.org/packages/09/5b/914bc9de182eadfab4e4874ed89a4457736d1cabec924a324abcc8f5bec1/pyautark-0.2.0-py3-none-any.whl", hash = "sha256:d7055f535d2a4163885f9a4ccaf7a66f62270b49447daa8adcacd22d28dcc384", size = 18397131, upload-time = "2026-12-04T06:37:48.839Z" },
 ]
 
 [package.optional-dependencies]
@@ -2246,7 +2246,7 @@ requires-dist = [
     { name = "ipykernel" },
     { name = "jupyterlab" },
     { name = "pandas" },
-    { name = "pyautark", extras = ["widget"], specifier = ">=0.1.0" },
+    { name = "pyautark", extras = ["widget"], specifier = ">=0.2.0" },
     { name = "shapely" },
 ]
 
