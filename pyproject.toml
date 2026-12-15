@@ -8,12 +8,16 @@ dependencies = [
     "jupyterlab",
     "ipykernel",
     "pandas",
+    "pillow",
     "shapely",
 ]
 
 [dependency-groups]
-dev = ["nbclient", "nbformat", "playwright", "pillow"]
+dev = ["nbclient", "nbformat", "playwright"]
 
 [tool.uv]
 package = false
 
+# Preview of the Gallery API. Remove this override when it reaches PyPI.
+[tool.uv.sources]
+pyautark = { git = "https://github.com/urban-toolkit/pyautark.git", rev = "9261e2052e88743be2fe176fb385e203a43da1b5", subdirectory = "python" }

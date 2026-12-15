@@ -2206,11 +2206,7 @@ wheels = [
 [[package]]
 name = "pyautark"
 version = "0.2.0"
-source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/bc/3e/e02f08f3056b789c0f50bdf2e213e1bfcea18acf84cc2a59346d2cd1573e/pyautark-0.2.0.tar.gz", hash = "sha256:3089b3ddcf1192cdc70a8338141fdbea6edad873b8dd56dcfde815c81057c89d", size = 18245815, upload-time = "2026-12-04T06:37:51.12Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/09/5b/914bc9de182eadfab4e4874ed89a4457736d1cabec924a324abcc8f5bec1/pyautark-0.2.0-py3-none-any.whl", hash = "sha256:d7055f535d2a4163885f9a4ccaf7a66f62270b49447daa8adcacd22d28dcc384", size = 18397131, upload-time = "2026-12-04T06:37:48.839Z" },
-]
+source = { git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=9261e2052e88743be2fe176fb385e203a43da1b5#9261e2052e88743be2fe176fb385e203a43da1b5" }
 
 [package.optional-dependencies]
 widget = [
@@ -2227,6 +2223,8 @@ dependencies = [
     { name = "jupyterlab" },
     { name = "pandas", version = "2.3.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "pandas", version = "3.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "pyautark", extra = ["widget"] },
     { name = "shapely", version = "2.1.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
     { name = "shapely", version = "2.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
@@ -2236,8 +2234,6 @@ dependencies = [
 dev = [
     { name = "nbclient" },
     { name = "nbformat" },
-    { name = "pillow", version = "12.3.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "pillow", version = "13.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
     { name = "playwright" },
 ]
 
@@ -2246,7 +2242,8 @@ requires-dist = [
     { name = "ipykernel" },
     { name = "jupyterlab" },
     { name = "pandas" },
-    { name = "pyautark", extras = ["widget"], specifier = ">=0.2.0" },
+    { name = "pillow" },
+    { name = "pyautark", extras = ["widget"], git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=9261e2052e88743be2fe176fb385e203a43da1b5" },
     { name = "shapely" },
 ]
 
@@ -2254,7 +2251,6 @@ requires-dist = [
 dev = [
     { name = "nbclient" },
     { name = "nbformat" },
-    { name = "pillow" },
     { name = "playwright" },
 ]
 

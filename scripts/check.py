@@ -31,7 +31,7 @@ import pyautark.spec as _s
 _orig = _s.AutarkSpec.widget
 def _widget(self, *a, **k):
     with open(os.environ["CHECK_SPECS"], "a") as f:
-        f.write(json.dumps(self.to_dict()) + "\\n")
+        f.write(json.dumps({"spec": self.to_dict(), "height": k.get("height", "640px")}) + "\\n")
     return _orig(self, *a, **k)
 _s.AutarkSpec.widget = _widget
 """
@@ -40,13 +40,14 @@ HARNESS = """<!doctype html><meta charset=utf-8><body style="margin:0;width:1000
 <script type=module>
 // Every widget of a notebook lives in one page. Each one loads the bundle for itself, as anywidget does, and
 // that is what exposed ids that were only unique within one widget.
-window.runWidget = async (spec, index) => {
+window.runWidget = async ({ spec, height }, index) => {
   const el = document.createElement('div');
   el.id = 'w' + index;
-  el.style.cssText = 'width:1000px;height:760px';
+  el.style.width = '1000px';
+  el.style.height = height;
   document.body.appendChild(el);
   const mod = await import('/autark-widget.js?widget=' + index);
-  const values = new Map([['spec', spec], ['height', '760px']]);
+  const values = new Map([['spec', spec], ['height', height]]);
   await mod.default.render({ model: { get: n => values.get(n), on(){}, off(){} }, el });
   return { canvases: el.querySelectorAll('canvas').length, svgs: el.querySelectorAll('svg').length,
            error: el.querySelector('pre')?.textContent.slice(0, 400) ?? null };
@@ -141,9 +142,17 @@ def main(prefixes: list[str]) -> int:
                 element.scroll_into_view_if_needed()
                 png = element.screenshot(path=str(OUT / f"{notebook.stem}-{index + 1}.png"))
                 blank = info["canvases"] > 0 and drawn_fraction(png) < 0.00005
-                bad = info["error"] or blank
+                # HTML tables have no SVG. Check their bounds too, since an overflowing
+                # table can cover later widgets even when every render promise resolves.
+                overflow = element.locator("table.autk-table").evaluate_all(
+                    "(tables, bottom) => tables.some(table => table.parentElement.getBoundingClientRect().bottom > bottom + 1)",
+                    element.evaluate("el => el.getBoundingClientRect().bottom"),
+                )
+                bad = info["error"] or blank or overflow
                 failures += bool(bad)
                 note = info["error"] or ("the map is blank" if blank else "")
+                if overflow:
+                    note += " table extends past widget"
                 print(f"  {'FAIL' if bad else 'ok  '} #{index + 1} canvases={info['canvases']} svgs={info['svgs']} {note}")
             if errors:
                 failures += 1
