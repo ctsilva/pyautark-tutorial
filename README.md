@@ -5,9 +5,9 @@ The lessons follow the [Autark tutorial](https://github.com/ctsilva/autark-tutor
 for SIBGRAPI 2026. You describe an analysis in Python, then the widget runs it in
 the browser using DuckDB and WebGPU.
 
-**Preview edition.** This checkout uses [pyautark PR #11](https://github.com/urban-toolkit/pyautark/pull/11)
-at [9261e20](https://github.com/urban-toolkit/pyautark/commit/9261e2052e88743be2fe176fb385e203a43da1b5).
-It includes the widget and schema for [autk-grammar PR #53](https://github.com/urban-toolkit/autk-grammar/pull/53).
+**Alpha edition.** This checkout uses pyautark 0.3.0a1, from [pyautark PR #11](https://github.com/urban-toolkit/pyautark/pull/11)
+at [afe202d](https://github.com/urban-toolkit/pyautark/commit/afe202d70bb864e26882a57ff4d35102cd630266).
+Its widget is built on Autark 5.0.0 and autk-grammar 5.7.5. Names may still change before pyautark 0.3.0.
 The PyPI 0.2.0 wheel lacks several APIs used here. For the earlier course that uses the
 released wheel, see the [0.2.0 edition](https://github.com/ctsilva/pyautark-tutorial/tree/cc7f472b314a6c8d06e8777ea1181547f642b6fe).
 
@@ -28,8 +28,8 @@ The basemap in part 04 fetches tiles from its provider. Skip that cell when offl
 DuckDB may also need to download runtime assets and extensions on first use.
 
 If you previously used the PyPI edition, stop the old Jupyter server, run the commands above,
-restart the kernel and reload the notebook tab. The version string alone cannot distinguish
-the two builds. The first notebook checks for the APIs this edition needs.
+restart the kernel and reload the notebook tab. The first notebook prints the pyautark version,
+which should be 0.3.0a1, and checks for the APIs this edition needs.
 
 ## Lessons
 
@@ -44,7 +44,7 @@ the two builds. The first notebook checks for the APIs this edition needs.
 
 ## Comparison with the JavaScript lessons
 
-The six notebooks include 39 widgets. See the [chapter comparison](https://github.com/urban-toolkit/pyautark/blob/9261e2052e88743be2fe176fb385e203a43da1b5/tests/parity/phase11.md)
+The six notebooks include 39 widgets. See the [chapter comparison](https://github.com/urban-toolkit/pyautark/blob/afe202d70bb864e26882a57ff4d35102cd630266/tests/parity/phase11.md)
 for differences in data and interactions. In particular, the SQL exercise in part 03 uses
 a fixed polygon. Editing the region in part 04 leaves the earlier query unchanged.
 

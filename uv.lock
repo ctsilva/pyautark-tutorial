@@ -2205,8 +2205,8 @@ wheels = [
 
 [[package]]
 name = "pyautark"
-version = "0.2.0"
-source = { git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=9261e2052e88743be2fe176fb385e203a43da1b5#9261e2052e88743be2fe176fb385e203a43da1b5" }
+version = "0.3.0a1"
+source = { git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=afe202d70bb864e26882a57ff4d35102cd630266#afe202d70bb864e26882a57ff4d35102cd630266" }
 
 [package.optional-dependencies]
 widget = [
@@ -2243,7 +2243,7 @@ requires-dist = [
     { name = "jupyterlab" },
     { name = "pandas" },
     { name = "pillow" },
-    { name = "pyautark", extras = ["widget"], git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=9261e2052e88743be2fe176fb385e203a43da1b5" },
+    { name = "pyautark", extras = ["widget"], git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=afe202d70bb864e26882a57ff4d35102cd630266" },
     { name = "shapely" },
 ]
 

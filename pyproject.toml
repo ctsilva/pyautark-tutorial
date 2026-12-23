@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Urban data analytics with pyautark: Jupyter notebooks modeled after the Autark tutorial"
 requires-python = ">=3.10"
 dependencies = [
-    "pyautark[widget]>=0.2.0",
+    "pyautark[widget]>=0.3.0a1",
     "jupyterlab",
     "ipykernel",
     "pandas",
@@ -18,6 +18,6 @@ dev = ["nbclient", "nbformat", "playwright"]
 [tool.uv]
 package = false
 
-# Preview of the Gallery API. Remove this override when it reaches PyPI.
+# 0.3.0a1 is not on PyPI yet. Remove this override once it is.
 [tool.uv.sources]
-pyautark = { git = "https://github.com/urban-toolkit/pyautark.git", rev = "9261e2052e88743be2fe176fb385e203a43da1b5", subdirectory = "python" }
+pyautark = { git = "https://github.com/urban-toolkit/pyautark.git", rev = "afe202d70bb864e26882a57ff4d35102cd630266", subdirectory = "python" }
