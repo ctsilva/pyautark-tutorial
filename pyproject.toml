@@ -17,7 +17,3 @@ dev = ["nbclient", "nbformat", "playwright"]
 
 [tool.uv]
 package = false
-
-# 0.3.0a1 is not on PyPI yet. Remove this override once it is.
-[tool.uv.sources]
-pyautark = { git = "https://github.com/urban-toolkit/pyautark.git", rev = "afe202d70bb864e26882a57ff4d35102cd630266", subdirectory = "python" }

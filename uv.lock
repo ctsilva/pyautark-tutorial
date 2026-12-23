@@ -2206,7 +2206,11 @@ wheels = [
 [[package]]
 name = "pyautark"
 version = "0.3.0a1"
-source = { git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=afe202d70bb864e26882a57ff4d35102cd630266#afe202d70bb864e26882a57ff4d35102cd630266" }
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/c9/c6/cb1dc66fa20ea69e81584d5e40af71d66c99dce91c388022a1e34574ad5e/pyautark-0.3.0a1.tar.gz", hash = "sha256:51360edcbfcefd12e8370949e17338fff0d4ea71167bcec758402b6e63de3537", size = 18319927, upload-time = "2026-12-23T19:34:56.065Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/0d/67/c9f6634fbf91138d676b241713456a5d23eac979be3a9681c6f96d6e7bdb/pyautark-0.3.0a1-py3-none-any.whl", hash = "sha256:aa2fc79986c6f05e68e172694e58aba848c2706279393fe5b5c87f0fed5c90e1", size = 18460181, upload-time = "2026-12-23T19:34:53.627Z" },
+]
 
 [package.optional-dependencies]
 widget = [
@@ -2243,7 +2247,7 @@ requires-dist = [
     { name = "jupyterlab" },
     { name = "pandas" },
     { name = "pillow" },
-    { name = "pyautark", extras = ["widget"], git = "https://github.com/urban-toolkit/pyautark.git?subdirectory=python&rev=afe202d70bb864e26882a57ff4d35102cd630266" },
+    { name = "pyautark", extras = ["widget"], specifier = ">=0.3.0a1" },
     { name = "shapely" },
 ]
 
